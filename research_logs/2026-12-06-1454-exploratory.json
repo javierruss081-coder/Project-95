@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-06",
+  "source": "https://github.com/JustinSchneider/baryonic-omega-analysis/blob/main/data/raw/MassModels_Lelli2016c.mrt",
+  "reference": "https://doi.org/10.3847/0004-6256/152/6/157",
+  "archive": "https://zenodo.org/records/16284118",
+  "rows": 3391,
+  "galaxies": 175,
+  "excluded": [
+    {
+      "g": "D512-2",
+      "n": 4
+    },
+    {
+      "g": "F567-2",
+      "n": 5
+    },
+    {
+      "g": "F574-2",
+      "n": 5
+    },
+    {
+      "g": "NGC6789",
+      "n": 4
+    },
+    {
+      "g": "UGC00634",
+      "n": 4
+    },
+    {
+      "g": "UGC00891",
+      "n": 5
+    },
+    {
+      "g": "UGC02023",
+      "n": 5
+    },
+    {
+      "g": "UGC05999",
+      "n": 5
+    },
+    {
+      "g": "UGC07232",
+      "n": 4
+    },
+    {
+      "g": "UGC09992",
+      "n": 5
+    }
+  ],
+  "method": "Independent exploratory JS grid plus coordinate refinement; fixed disk/bulge 0.5/0.7, a0=1.2e-10; weighted train chi-square; full uses same 165 galaxies as splits. No quality metadata or systematic uncertainties; no independent optimizer comparison yet. CRLF byte count 269518, hash not recomputed this run.",
+  "aggregate": [
+    {
+      "split": "full",
+      "m": "baryons",
+      "n": 3345,
+      "galaxies": 165,
+      "pooled": 58.91934264556607,
+      "median": 42.48873191442031
+    },
+    {
+      "split": "full",
+      "m": "simple_mond",
+      "n": 3345,
+      "galaxies": 165,
+      "pooled": 22.86725502115944,
+      "median": 13.9779046632333
+    },
+    {
+      "split": "full",
+      "m": "isothermal",
+      "n": 3345,
+      "galaxies": 165,
+      "pooled": 10.855522978048617,
+      "median": 3.8037315799849667
+    },
+    {
+      "split": "full",
+      "m": "nfw",
+      "n": 3345,
+      "galaxies": 165,
+      "pooled": 12.02972242874818,
+      "median": 5.066939143267863
+    },
+    {
+      "split": "interleaved",
+      "m": "baryons",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 59.85811796012319,
+      "median": 43.55377137640782
+    },
+    {
+      "split": "interleaved",
+      "m": "simple_mond",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 22.16399257222947,
+      "median": 13.668247739636126
+    },
+    {
+      "split": "interleaved",
+      "m": "isothermal",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 9.029537904820693,
+      "median": 4.119264604774551
+    },
+    {
+      "split": "interleaved",
+      "m": "nfw",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 10.281258499382416,
+      "median": 4.9401021316278655
+    },
+    {
+      "split": "outer",
+      "m": "baryons",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 77.43700415081996,
+      "median": 51.413253470478985
+    },
+    {
+      "split": "outer",
+      "m": "simple_mond",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 20.921479116490865,
+      "median": 12.237448644789723
+    },
+    {
+      "split": "outer",
+      "m": "isothermal",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 24.801280444556053,
+      "median": 5.666208013543042
+    },
+    {
+      "split": "outer",
+      "m": "nfw",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 19.950357520862692,
+      "median": 7.27556970792753
+    }
+  ]
+}

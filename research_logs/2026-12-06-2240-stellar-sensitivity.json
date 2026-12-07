@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-06",
+  "source": "https://github.com/JustinSchneider/baryonic-omega-analysis/blob/main/data/raw/MassModels_Lelli2016c.mrt",
+  "reference": "https://doi.org/10.3847/0004-6256/152/6/157",
+  "method": "Independent direct evaluation of fixed baryonic and simple MOND predictions; disk M/L 0.3,0.5,0.7; bulge 1.4 times disk; a0=1.2e-10 SI; signed squared components, nonnegative total; same six-row eligibility and radial splits as existing benchmark. No halo optimization, quality cuts or systematic uncertainty propagation. AI-generated analysis.",
+  "results": [
+    {
+      "ml": 0.3,
+      "split": "full",
+      "model": "baryons",
+      "n": 3345,
+      "galaxies": 165,
+      "pooled": 77.4325883578846,
+      "median": 50.39933448461665
+    },
+    {
+      "ml": 0.3,
+      "split": "full",
+      "model": "simple_mond",
+      "n": 3345,
+      "galaxies": 165,
+      "pooled": 34.12126148342372,
+      "median": 14.42431791954198
+    },
+    {
+      "ml": 0.3,
+      "split": "interleaved",
+      "model": "baryons",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 78.79156622206202,
+      "median": 53.17315341313981
+    },
+    {
+      "ml": 0.3,
+      "split": "interleaved",
+      "model": "simple_mond",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 33.93644775911182,
+      "median": 14.455271390414334
+    },
+    {
+      "ml": 0.3,
+      "split": "outer",
+      "model": "baryons",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 93.59852783305647,
+      "median": 58.74158573931335
+    },
+    {
+      "ml": 0.3,
+      "split": "outer",
+      "model": "simple_mond",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 30.118514723495114,
+      "median": 12.386701340553838
+    },
+    {
+      "ml": 0.5,
+      "split": "full",
+      "model": "baryons",
+      "n": 3345,
+      "galaxies": 165,
+      "pooled": 58.91934264556607,
+      "median": 42.48873191442031
+    },
+    {
+      "ml": 0.5,
+      "split": "full",
+      "model": "simple_mond",
+      "n": 3345,
+      "galaxies": 165,
+      "pooled": 22.86725502115944,
+      "median": 13.9779046632333
+    },
+    {
+      "ml": 0.5,
+      "split": "interleaved",
+      "model": "baryons",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 59.85811796012319,
+      "median": 43.55377137640782
+    },
+    {
+      "ml": 0.5,
+      "split": "interleaved",
+      "model": "simple_mond",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 22.16399257222947,
+      "median": 13.668247739636126
+    },
+    {
+      "ml": 0.5,
+      "split": "outer",
+      "model": "baryons",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 77.43700415081996,
+      "median": 51.413253470478985
+    },
+    {
+      "ml": 0.5,
+      "split": "outer",
+      "model": "simple_mond",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 20.921479116490865,
+      "median": 12.237448644789723
+    },
+    {
+      "ml": 0.7,
+      "split": "full",
+      "model": "baryons",
+      "n": 3345,
+      "galaxies": 165,
+      "pooled": 49.078368359683154,
+      "median": 36.99209910158289
+    },
+    {
+      "ml": 0.7,
+      "split": "full",
+      "model": "simple_mond",
+      "n": 3345,
+      "galaxies": 165,
+      "pooled": 30.739086933870347,
+      "median": 16.10189510844457
+    },
+    {
+      "ml": 0.7,
+      "split": "interleaved",
+      "model": "baryons",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 49.55824565716557,
+      "median": 37.50909091629792
+    },
+    {
+      "ml": 0.7,
+      "split": "interleaved",
+      "model": "simple_mond",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 30.265828132344506,
+      "median": 16.54613821606741
+    },
+    {
+      "ml": 0.7,
+      "split": "outer",
+      "model": "baryons",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 65.23341549898302,
+      "median": 44.51031428111034
+    },
+    {
+      "ml": 0.7,
+      "split": "outer",
+      "model": "simple_mond",
+      "n": 1064,
+      "galaxies": 165,
+      "pooled": 25.507645807566323,
+      "median": 15.685434284170212
+    }
+  ]
+}

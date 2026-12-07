@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-07",
+  "sourceBlob": "56b3ebfd7f256016b85644340dfdca2ed170647a",
+  "source": "https://github.com/javierruss081-coder/Project-95/blob/main/research_logs/2026-12-06-2318-halo-independent.json",
+  "implementation": "function audit(d){let a=d.out.filter(x=>x.split===\"outer\"),g=[...new Set(a.map(x=>x.gal))],p=g.map(gal=>{let i=a.find(x=>x.gal===gal&&x.model===\"isothermal\"),n=a.find(x=>x.gal===gal&&x.model===\"nfw\");if(i.n!==n.n)throw Error(\"unpaired\");return {gal,n:i.n,i:i.ss,f:n.ss,delta:i.ss-n.ss,boundary:i.boundary||n.boundary}});let summarize=q=>({galaxies:q.length,isoWins:q.filter(x=>x.delta<0).length,nfwWins:q.filter(x=>x.delta>0).length,isoRMSE:Math.sqrt(q.reduce((s,x)=>s+x.i,0)/q.reduce((s,x)=>s+x.n,0)),nfwRMSE:Math.sqrt(q.reduce((s,x)=>s+x.f,0)/q.reduce((s,x)=>s+x.n,0))});let ranked=[...p].sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta));return {all:summarize(p),neitherBoundary:summarize(p.filter(x=>!x.boundary)),eitherBoundary:summarize(p.filter(x=>x.boundary)),leaveLargestFive:summarize(ranked.slice(5)),largestFive:ranked.slice(0,5),leaveOne:ranked.slice(0,5).map(x=>({excluded:x.gal,...summarize(p.filter(y=>y!==x))}))}}",
+  "result": {
+    "all": {
+      "galaxies": 165,
+      "isoWins": 100,
+      "nfwWins": 65,
+      "isoRMSE": 24.937168226635656,
+      "nfwRMSE": 20.20992379994703
+    },
+    "neitherBoundary": {
+      "galaxies": 94,
+      "isoWins": 60,
+      "nfwWins": 34,
+      "isoRMSE": 10.600105526910282,
+      "nfwRMSE": 13.73359763367353
+    },
+    "eitherBoundary": {
+      "galaxies": 71,
+      "isoWins": 40,
+      "nfwWins": 31,
+      "isoRMSE": 37.6232212861022,
+      "nfwRMSE": 27.401960780101817
+    },
+    "leaveLargestFive": {
+      "galaxies": 160,
+      "isoWins": 98,
+      "nfwWins": 62,
+      "isoRMSE": 13.5804359999679,
+      "nfwRMSE": 15.852406606721226
+    },
+    "largestFive": [
+      {
+        "gal": "UGC02916",
+        "n": 14,
+        "i": 293025.90742746356,
+        "f": 9177.279153107142,
+        "delta": 283848.6282743564,
+        "boundary": true
+      },
+      {
+        "gal": "UGC03580",
+        "n": 15,
+        "i": 59676.93005810051,
+        "f": 1732.460766294607,
+        "delta": 57944.4692918059,
+        "boundary": true
+      },
+      {
+        "gal": "UGC05253",
+        "n": 24,
+        "i": 10258.419187149597,
+        "f": 63523.54655020822,
+        "delta": -53265.12736305862,
+        "boundary": true
+      },
+      {
+        "gal": "F568-3",
+        "n": 6,
+        "i": 37871.2453402946,
+        "f": 47.08254347436983,
+        "delta": 37824.16279682023,
+        "boundary": true
+      },
+      {
+        "gal": "UGC06787",
+        "n": 23,
+        "i": 79720.514542846,
+        "f": 113325.45935578767,
+        "delta": -33604.94481294167,
+        "boundary": true
+      }
+    ],
+    "leaveOne": [
+      {
+        "excluded": "UGC02916",
+        "galaxies": 164,
+        "isoWins": 100,
+        "nfwWins": 64,
+        "isoRMSE": 18.73717066415436,
+        "nfwRMSE": 20.12825462890972
+      },
+      {
+        "excluded": "UGC03580",
+        "galaxies": 164,
+        "isoWins": 100,
+        "nfwWins": 64,
+        "isoRMSE": 23.955484217825333,
+        "nfwRMSE": 20.313294132329435
+      },
+      {
+        "excluded": "UGC05253",
+        "galaxies": 164,
+        "isoWins": 99,
+        "nfwWins": 65,
+        "isoRMSE": 25.026968741486634,
+        "nfwRMSE": 18.888786323591667
+      },
+      {
+        "excluded": "F568-3",
+        "galaxies": 164,
+        "isoWins": 100,
+        "nfwWins": 64,
+        "isoRMSE": 24.281553922241706,
+        "nfwRMSE": 20.266050903452612
+      },
+      {
+        "excluded": "UGC06787",
+        "galaxies": 164,
+        "isoWins": 99,
+        "nfwWins": 65,
+        "isoRMSE": 23.643628480633172,
+        "nfwRMSE": 17.567101651825986
+      }
+    ]
+  },
+  "limitations": "Exploratory post-hoc influence analysis of existing AI-assisted fits, not new fits or independent observations. Boundary subgroup is model-dependent, not a quality cut. Removing largest absolute paired SSE differences is diagnostic only, not a preferred sample. No inferential p-values."
+}

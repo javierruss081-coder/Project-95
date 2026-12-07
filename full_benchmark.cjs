@@ -12,7 +12,28 @@ function benchmark(raw){
  return {aggregate,scores,excluded,galaxies_loaded:Object.keys(db).length,rows_loaded:Object.values(db).reduce((a,b)=>a+b.length,0),valid_rows:validRows,galaxies_scored:new Set(scores.map(x=>x.galaxy)).size};
 }
 
-// Usage: node full_benchmark.cjs MassModels_Lelli2016c.mrt
-const fs=require('node:fs');
-const result=benchmark(fs.readFileSync(process.argv[2],'utf8'));
-console.log(JSON.stringify(result,null,2));
+
+function buildDashboard(raw, provenance={}){
+ if(typeof raw!=="string"||!raw.trim())throw Error("Input is empty");
+ const results=benchmark(raw);
+ if(!results.galaxies_loaded||!results.galaxies_scored)throw Error("No eligible galaxies: need at least six valid observations per galaxy");
+ if(results.aggregate.some(r=>!Number.isFinite(r.pooled_rmse_kms)))throw Error("Invalid benchmark output");
+ const observations=Object.create(null);
+ for(const l of raw.split(/\r?\n/)){const p=l.trim().split(/\s+/);if(p.length!==10||!p.slice(1).every(x=>Number.isFinite(Number(x))))continue; const r=p.slice(2,8).map(Number);if(r[0]>0&&r[1]>=0&&r[2]>0)(observations[p[0]]??=[]).push(r);}
+ const scored=new Set(results.scores.map(r=>r.galaxy));for(const g of Object.keys(observations)){if(!scored.has(g))delete observations[g];else observations[g].sort((a,b)=>a[0]-b[0]);}
+ return {schema_version:1,provenance,coverage:{catalog_galaxies:175,catalog_rows:3391,galaxies_loaded:results.galaxies_loaded,rows_loaded:results.rows_loaded,valid_rows:results.valid_rows,galaxies_scored:results.galaxies_scored},aggregate:results.aggregate,scores:results.scores,excluded:results.excluded,observations};
+}
+
+if(require.main===module){
+ const fs=require('node:fs'),crypto=require('node:crypto'),path=require('node:path');
+ try{
+  const args=process.argv.slice(2);if(args.length<1||args.length>3)throw Error("Usage: node full_benchmark.cjs input.mrt [output.json] [expected_md5]");
+  const input=fs.readFileSync(args[0],'utf8').replace(/\r?\n/g,'\r\n'),digest=crypto.createHash('md5').update(input).digest('hex');
+  if(args[2]&&digest!==args[2].toLowerCase())throw Error("Input checksum mismatch");
+  const source=digest==="fe6188538c3f5504f70f486ff6b4d29c"?{"source":"https://github.com/JustinSchneider/baryonic-omega-analysis/blob/main/data/raw/MassModels_Lelli2016c.mrt","archive":"https://doi.org/10.5281/zenodo.16284118","reference":"https://doi.org/10.3847/0004-6256/152/6/157","license":"CC BY 4.0","md5":"fe6188538c3f5504f70f486ff6b4d29c","normalization":"Restored CRLF line endings; archive MD5 matched","date":"2026-12-07","limitations":"Exploratory AI-assisted fits, fixed stellar M/L, no quality or inclination cuts or systematic uncertainty propagation. Not independent validation or a dark matter discovery."}:{source:path.basename(args[0]),limitations:"User-provided data; source authenticity not established."};
+  const data=buildDashboard(input,{...source,md5:digest,date:new Date().toISOString()});
+  const output=args[1]||'data/results.json';fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output+'.tmp',JSON.stringify(data));fs.renameSync(output+'.tmp',output);
+  console.log(JSON.stringify(data.coverage));
+ }catch(e){console.error("Project 95 benchmark failed: "+e.message);process.exitCode=1;}
+}
+module.exports={benchmark,buildDashboard};

@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-07",
+  "sourceFitBlob": "56b3ebfd7f256016b85644340dfdca2ed170647a",
+  "metadataBlob": "8cdfb503c58bf5f4fc6321e976f7caec6e353bf3",
+  "metadataSource": "https://github.com/JustinSchneider/baryonic-omega-analysis/blob/main/data/raw/SPARC_Lelli2016c.mrt",
+  "reference": "https://doi.org/10.3847/0004-6256/152/6/157",
+  "implementation": "(d,raw)=>{let m=new Map();for(let l of raw.split(/\\r?\\n/)){let p=l.trim().split(/\\s+/);if(p.length>=19&&/^[123]$/.test(p[17])&&p.slice(1,18).every(x=>Number.isFinite(+x)))m.set(p[0],{q:+p[17],inc:+p[5],distance:+p[2],ed:+p[3],ei:+p[6]})}let rows=d.out;let missing=[...new Set(rows.map(x=>x.gal))].filter(g=>!m.has(g));if(m.size!==175||missing.length)throw Error(JSON.stringify({size:m.size,missing}));let results=[];for(let [name,cut] of [[\"all\",x=>true],[\"Q1\",x=>x.q===1],[\"Q1-2\",x=>x.q<=2],[\"Q1-2 inc>=30\",x=>x.q<=2&&x.inc>=30]])for(let split of [\"full\",\"interleaved\",\"outer\"])for(let model of [\"isothermal\",\"nfw\"]){let z=rows.filter(x=>x.split===split&&x.model===model&&cut(m.get(x.gal)));let n=z.reduce((s,x)=>s+x.n,0);results.push({name,split,model,galaxies:z.length,n,rmse:Math.sqrt(z.reduce((s,x)=>s+x.ss,0)/n)})}return {metadataCount:m.size,UGC02916:m.get(\"UGC02916\"),results}}",
+  "result": {
+    "metadataCount": 175,
+    "UGC02916": {
+      "q": 2,
+      "inc": 50,
+      "distance": 65.4,
+      "ed": 9.8,
+      "ei": 5
+    },
+    "results": [
+      {
+        "name": "all",
+        "split": "full",
+        "model": "isothermal",
+        "galaxies": 165,
+        "n": 3345,
+        "rmse": 10.864889279406553
+      },
+      {
+        "name": "all",
+        "split": "full",
+        "model": "nfw",
+        "galaxies": 165,
+        "n": 3345,
+        "rmse": 11.992404638913413
+      },
+      {
+        "name": "all",
+        "split": "interleaved",
+        "model": "isothermal",
+        "galaxies": 165,
+        "n": 1064,
+        "rmse": 9.034551672757015
+      },
+      {
+        "name": "all",
+        "split": "interleaved",
+        "model": "nfw",
+        "galaxies": 165,
+        "n": 1064,
+        "rmse": 10.226782295879268
+      },
+      {
+        "name": "all",
+        "split": "outer",
+        "model": "isothermal",
+        "galaxies": 165,
+        "n": 1064,
+        "rmse": 24.937168226635656
+      },
+      {
+        "name": "all",
+        "split": "outer",
+        "model": "nfw",
+        "galaxies": 165,
+        "n": 1064,
+        "rmse": 20.20992379994703
+      },
+      {
+        "name": "Q1",
+        "split": "full",
+        "model": "isothermal",
+        "galaxies": 99,
+        "n": 2134,
+        "rmse": 10.178919738634256
+      },
+      {
+        "name": "Q1",
+        "split": "full",
+        "model": "nfw",
+        "galaxies": 99,
+        "n": 2134,
+        "rmse": 11.52489911768351
+      },
+      {
+        "name": "Q1",
+        "split": "interleaved",
+        "model": "isothermal",
+        "galaxies": 99,
+        "n": 680,
+        "rmse": 8.67352608442094
+      },
+      {
+        "name": "Q1",
+        "split": "interleaved",
+        "model": "nfw",
+        "galaxies": 99,
+        "n": 680,
+        "rmse": 9.974555828224428
+      },
+      {
+        "name": "Q1",
+        "split": "outer",
+        "model": "isothermal",
+        "galaxies": 99,
+        "n": 680,
+        "rmse": 16.456280124170558
+      },
+      {
+        "name": "Q1",
+        "split": "outer",
+        "model": "nfw",
+        "galaxies": 99,
+        "n": 680,
+        "rmse": 17.976270492654972
+      },
+      {
+        "name": "Q1-2",
+        "split": "full",
+        "model": "isothermal",
+        "galaxies": 155,
+        "n": 3235,
+        "rmse": 10.776218490765835
+      },
+      {
+        "name": "Q1-2",
+        "split": "full",
+        "model": "nfw",
+        "galaxies": 155,
+        "n": 3235,
+        "rmse": 11.916352239479913
+      },
+      {
+        "name": "Q1-2",
+        "split": "interleaved",
+        "model": "isothermal",
+        "galaxies": 155,
+        "n": 1030,
+        "rmse": 9.002464540884734
+      },
+      {
+        "name": "Q1-2",
+        "split": "interleaved",
+        "model": "nfw",
+        "galaxies": 155,
+        "n": 1030,
+        "rmse": 10.159195499424222
+      },
+      {
+        "name": "Q1-2",
+        "split": "outer",
+        "model": "isothermal",
+        "galaxies": 155,
+        "n": 1030,
+        "rmse": 25.256495883210377
+      },
+      {
+        "name": "Q1-2",
+        "split": "outer",
+        "model": "nfw",
+        "galaxies": 155,
+        "n": 1030,
+        "rmse": 20.38550282899243
+      },
+      {
+        "name": "Q1-2 inc>=30",
+        "split": "full",
+        "model": "isothermal",
+        "galaxies": 147,
+        "n": 3142,
+        "rmse": 10.89075350016397
+      },
+      {
+        "name": "Q1-2 inc>=30",
+        "split": "full",
+        "model": "nfw",
+        "galaxies": 147,
+        "n": 3142,
+        "rmse": 12.015996585637936
+      },
+      {
+        "name": "Q1-2 inc>=30",
+        "split": "interleaved",
+        "model": "isothermal",
+        "galaxies": 147,
+        "n": 1003,
+        "rmse": 9.068767577605481
+      },
+      {
+        "name": "Q1-2 inc>=30",
+        "split": "interleaved",
+        "model": "nfw",
+        "galaxies": 147,
+        "n": 1003,
+        "rmse": 10.213506070546378
+      },
+      {
+        "name": "Q1-2 inc>=30",
+        "split": "outer",
+        "model": "isothermal",
+        "galaxies": 147,
+        "n": 1003,
+        "rmse": 25.552070995630054
+      },
+      {
+        "name": "Q1-2 inc>=30",
+        "split": "outer",
+        "model": "nfw",
+        "galaxies": 147,
+        "n": 1003,
+        "rmse": 20.54180163938734
+      }
+    ]
+  },
+  "limitations": "Exploratory filtering of existing fits, not refitting. Metadata mirror not independently byte-verified against publisher. Cuts selected by AI; no inferential claims. No uncertainty propagation."
+}

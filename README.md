@@ -1,29 +1,18 @@
 # Project 95 — Marcelo DarkMatter V2
 
-## GitHub Pages
-Create a separate repository named `project-95`, upload the extracted contents of this ZIP (not the ZIP itself), then choose Settings → Pages → Deploy from a branch → main → / (root). Public repositories support Pages on GitHub Free; review repository visibility before publishing. Open `index.html` locally for the dashboard. The dashboard displays precomputed sample results; new fits require Python.
+## Dashboard
+Serve the repository over HTTP (e.g. `python -m http.server 8000`, then open http://localhost:8000). Direct file opening may block JSON requests. GitHub Pages should deploy main from / (root). The dashboard loads `./data/results.json`, validates it, checks for updates every 60 seconds while visible, and retains the last valid data after a failed refresh. It does not run research in the browser.
 
-# Project 95 — Marcelo DarkMatter V2 (research engine)
+## Reproduce and publish results
+Requires Node.js 18+; no npm dependencies.
 
-Reproducible exploratory galaxy rotation curve benchmark. This release adds two held-out prediction splits, four baseline models and CSV/JSON outputs. It does not establish a discovery or constitute a full cosmological test. The supplied V1 sample (3 galaxies, 37 rows) was recovered from the original HTML; source authenticity has not been independently checked.
+1. Obtain MassModels_Lelli2016c.mrt from https://zenodo.org/records/16284118 or https://astroweb.cwru.edu/SPARC/.
+2. Run `node full_benchmark.cjs MassModels_Lelli2016c.mrt data/results.json fe6188538c3f5504f70f486ff6b4d29c`. The engine normalizes line endings to CRLF before checksum verification and rejects empty or ineligible inputs.
+3. Run `node test_dashboard.cjs`. Inspect the results, commit the generated JSON to the deployment branch, and verify Pages. Scheduled research must explicitly regenerate and commit this file to update the dashboard.
 
-## Run (Python 3.10+)
+The current snapshot uses a mirror verified against the archive MD5 and contains 175 loaded galaxies, 3,391 observations, 165 evaluated galaxies and 10 exclusions (fewer than six valid observations). The JSON includes provenance, model parameters, observations, scores and exclusions. Scores CSV is generated from loaded data. Prior research logs remain intact.
 
-```sh
-python -m pip install -r requirements.txt
-python research.py v1_sample.json --out sample_results
-```
+## Method and limitations
+Fixed stellar M/L 0.5 disk and 0.7 bulge; simple MOND a0=1.2e-10 m/s². Halo fits use weighted least squares on training data with finite bounds. Interleaved holds out every third point; outer holds out the outermost floor(n/3). All four models use the same test observations. Pooled RMSE weights test observations; median galaxy RMSE is also available. Fit-boundary warnings are reported. This is exploratory AI-assisted analysis, not an independent scientific validation or dark matter discovery. Quality and inclination cuts, distance and stellar M/L uncertainty, velocity covariance, optimizer sensitivity and external scientific review remain outstanding.
 
-Full dataset: obtain **Rotmod_LTG.zip** from the SPARC project (https://astroweb.cwru.edu/SPARC/) or the Zenodo archive (https://zenodo.org/records/16284118). The latter lists MD5 `e4c8b92766026770ed35e5889064e12b` for its copy. Keep the original ZIP unchanged and check its checksum against the chosen source. Then run:
-
-```sh
-python research.py Rotmod_LTG.zip --out full_results
-```
-
-The full dataset transfer failed in the development environment; the full analysis has not run. ZIP import was tested with an archive constructed from the existing sample, not the authentic full archive. Review any exclusions, warnings and loaded galaxy count before interpreting output. Outputs include per-galaxy test scores, per-point predictions/residuals, aggregate RMSE and a provenance manifest. If using the sample archive, do not mistake it for the original SPARC dataset.
-
-## Method
-
-Use measured radius, velocity and velocity uncertainty, plus signed gas/disk/bulge component contributions. Fix disk mass-to-light ratio at 0.5 and bulge at 0.7. Simple MOND uses a0=1.2e-10 m/s². Both halo models fit two positive parameters on training rows only using weighted least squares with multiple starts and finite bounds; flag convergence or boundary issues. Interleaved split withholds every third radial observation. Outer split withholds the outermost floor(n/3) points. These are deterministic within-galaxy tests, not independent galaxy-level validation. Negative combined baryonic squared speed is clipped to zero for the baryon-only and simple MOND baseline. Pooled RMSE weights galaxies by their number of test rows; median galaxy RMSE is also reported. Neither velocity error correlations nor distance/inclination/stellar M/L uncertainties are modeled; quality flags are not yet imported. Parameter flexibility differs between models. These choices must be reviewed before a scientific claim. Next: authenticate dataset, add quality cuts and sensitivity checks, preregister galaxy-level hypothesis tests, then obtain independent review.
-
-Source: Lelli, McGaugh & Schombert (2016), *SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry and Accurate Rotation Curves*, AJ 152, 157. https://doi.org/10.3847/0004-6256/152/6/157
+SPARC: Lelli, McGaugh & Schombert (2016), AJ 152, 157, https://doi.org/10.3847/0004-6256/152/6/157. Data archive https://doi.org/10.5281/zenodo.16284118 (CC BY 4.0); data adapted into compact JSON and model results. Original project source https://astroweb.cwru.edu/SPARC/.

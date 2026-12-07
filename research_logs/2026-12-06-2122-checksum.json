@@ -1,0 +1,12 @@
+{
+  "selftest": "900150983cd24fb0d6963f7d28e17f72",
+  "lf": "74a33e93e65633de9b4bfa46ea483e45",
+  "crlf": "fe6188538c3f5504f70f486ff6b4d29c",
+  "bytes": 269518,
+  "ascii": true,
+  "expected": "fe6188538c3f5504f70f486ff6b4d29c",
+  "source": "https://raw.githubusercontent.com/JustinSchneider/baryonic-omega-analysis/main/data/raw/MassModels_Lelli2016c.mrt",
+  "archive": "https://zenodo.org/records/16284118",
+  "reference": "https://doi.org/10.3847/0004-6256/152/6/157",
+  "limitation": "Expected digest supplied by prior research; archive metadata not freshly retrieved in this run. MD5 implementation tested against abc. AI-assisted computation."
+}

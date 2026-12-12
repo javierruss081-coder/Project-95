@@ -1,0 +1,82 @@
+{
+  "disk_ml": 0.3,
+  "bulge_ml": 0.9,
+  "galaxies": 165,
+  "aggregate": [
+    {
+      "split": "interleaved",
+      "model": "baryons",
+      "galaxies": 165,
+      "test_points": 1064,
+      "pooled_rmse_kms": 71.08368926129171,
+      "median_galaxy_rmse_kms": 51.361414344642085,
+      "fit_warnings": 0
+    },
+    {
+      "split": "interleaved",
+      "model": "simple_mond",
+      "galaxies": 165,
+      "test_points": 1064,
+      "pooled_rmse_kms": 28.0274014193596,
+      "median_galaxy_rmse_kms": 14.455271390414332,
+      "fit_warnings": 0
+    },
+    {
+      "split": "interleaved",
+      "model": "isothermal",
+      "galaxies": 165,
+      "test_points": 1064,
+      "pooled_rmse_kms": 11.873619208683714,
+      "median_galaxy_rmse_kms": 4.253504525209425,
+      "fit_warnings": 10
+    },
+    {
+      "split": "interleaved",
+      "model": "nfw",
+      "galaxies": 165,
+      "test_points": 1064,
+      "pooled_rmse_kms": 13.099333760762361,
+      "median_galaxy_rmse_kms": 4.688200553293556,
+      "fit_warnings": 35
+    },
+    {
+      "split": "outer",
+      "model": "baryons",
+      "galaxies": 165,
+      "test_points": 1064,
+      "pooled_rmse_kms": 87.7838540939489,
+      "median_galaxy_rmse_kms": 58.25581855255468,
+      "fit_warnings": 0
+    },
+    {
+      "split": "outer",
+      "model": "simple_mond",
+      "galaxies": 165,
+      "test_points": 1064,
+      "pooled_rmse_kms": 25.019566745057425,
+      "median_galaxy_rmse_kms": 12.337368269880733,
+      "fit_warnings": 0
+    },
+    {
+      "split": "outer",
+      "model": "isothermal",
+      "galaxies": 165,
+      "test_points": 1064,
+      "pooled_rmse_kms": 39.250959131944164,
+      "median_galaxy_rmse_kms": 6.088966212673406,
+      "fit_warnings": 20
+    },
+    {
+      "split": "outer",
+      "model": "nfw",
+      "galaxies": 165,
+      "test_points": 1064,
+      "pooled_rmse_kms": 22.841382430667405,
+      "median_galaxy_rmse_kms": 7.602470535737056,
+      "fit_warnings": 62
+    }
+  ],
+  "source": "https://github.com/JustinSchneider/baryonic-omega-analysis/blob/main/data/raw/MassModels_Lelli2016c.mrt",
+  "source_blob_sha": "3f0ea8e3577ec9e0226e4f6a65f1019d45f1aec6",
+  "limitations": "Exploratory fixed stellar M/L refit; source archive checksum not rechecked; no independent scientific validation."
+}

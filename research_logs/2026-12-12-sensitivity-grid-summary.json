@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-12",
+  "method": "Full nine-scenario fixed stellar mass-to-light grid, same 165 eligible galaxies and two holdouts. Pooled test RMSE in km/s. Per-galaxy fits reused only for identical adjusted inputs.",
+  "coverage": {
+    "scenarios": 9,
+    "galaxies": 165,
+    "models": 4,
+    "holdouts": 2,
+    "comparisons": 11880,
+    "held_out_points_per_split": 1064
+  },
+  "verification": {
+    "all_nine_saved": true,
+    "baseline_max_rmse_difference_kms": 0,
+    "source_blob_sha": "3f0ea8e3577ec9e0226e4f6a65f1019d45f1aec6"
+  },
+  "wins": {
+    "interleaved": {
+      "isothermal": 9
+    },
+    "outer": {
+      "isothermal": 3,
+      "nfw": 5,
+      "simple_mond": 1
+    }
+  },
+  "fit_boundary_warnings": 1407,
+  "scenarios": [
+    "research_logs/2026-12-12-sensitivity-d03-b05.json",
+    "research_logs/2026-12-12-sensitivity-d03-b07.json",
+    "research_logs/2026-12-12-sensitivity-d03-b09.json",
+    "research_logs/2026-12-12-sensitivity-d05-b05.json",
+    "research_logs/2026-12-12-sensitivity-d05-b07.json",
+    "research_logs/2026-12-12-sensitivity-d05-b09.json",
+    "research_logs/2026-12-12-sensitivity-d07-b05.json",
+    "research_logs/2026-12-12-sensitivity-d07-b07.json",
+    "research_logs/2026-12-12-sensitivity-d07-b09.json"
+  ],
+  "limitations": "Exploratory; fixed grid, optimizer boundary warnings remain, source archive checksum not rechecked, no independent validation or discovery. No production merge."
+}

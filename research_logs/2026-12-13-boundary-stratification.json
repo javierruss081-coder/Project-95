@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-13",
+  "author": "OpenAI ChatGPT (AI-assisted calculation)",
+  "source": [
+    "research_logs/2026-12-12-sensitivity-d03-b05.json",
+    "research_logs/2026-12-12-sensitivity-d03-b07.json",
+    "research_logs/2026-12-12-sensitivity-d03-b09.json",
+    "research_logs/2026-12-12-sensitivity-d05-b05.json",
+    "research_logs/2026-12-12-sensitivity-d05-b07.json",
+    "research_logs/2026-12-12-sensitivity-d05-b09.json",
+    "research_logs/2026-12-12-sensitivity-d07-b05.json",
+    "research_logs/2026-12-12-sensitivity-d07-b07.json",
+    "research_logs/2026-12-12-sensitivity-d07-b09.json"
+  ],
+  "method": "Sum saved fit warning counts by model and split; denominator 9*165 per group; min/max pooled held-out RMSE in km/s across fixed M/L grid. No refits.",
+  "groups": {
+    "interleaved/baryons": {
+      "warnings": 0,
+      "warning_fraction": 0,
+      "rmse_range": [
+        49.5493879466064,
+        76.91144305043873
+      ]
+    },
+    "interleaved/simple_mond": {
+      "warnings": 0,
+      "warning_fraction": 0,
+      "rmse_range": [
+        22.163992572229475,
+        31.794314148660924
+      ]
+    },
+    "interleaved/isothermal": {
+      "warnings": 143,
+      "warning_fraction": 0.0962962962962963,
+      "rmse_range": [
+        8.701972372387795,
+        14.383332841252201
+      ]
+    },
+    "interleaved/nfw": {
+      "warnings": 405,
+      "warning_fraction": 0.2727272727272727,
+      "rmse_range": [
+        8.721168788093706,
+        15.919411746341451
+      ]
+    },
+    "outer/baryons": {
+      "warnings": 0,
+      "warning_fraction": 0,
+      "rmse_range": [
+        65.81966674032066,
+        92.4949701390783
+      ]
+    },
+    "outer/simple_mond": {
+      "warnings": 0,
+      "warning_fraction": 0,
+      "rmse_range": [
+        20.645857928356687,
+        28.966930354434744
+      ]
+    },
+    "outer/isothermal": {
+      "warnings": 233,
+      "warning_fraction": 0.1569023569023569,
+      "rmse_range": [
+        15.05835415556486,
+        39.250959131944164
+      ]
+    },
+    "outer/nfw": {
+      "warnings": 626,
+      "warning_fraction": 0.42154882154882156,
+      "rmse_range": [
+        20.127489993419303,
+        24.442145205141102
+      ]
+    }
+  },
+  "total": 1407,
+  "halo_warning_fraction": 0.23686868686868687,
+  "checks": "All nine files parsed; 8 aggregate rows per file, 165 galaxies, 1064 test points per row, finite pooled RMSE, warning sum matches summary.",
+  "limitations": "Aggregate counts only; repeated galaxy fits are dependent, not a binomial sample. Cannot identify individual boundary parameters, verify identical point identities, or establish optimizer sensitivity from these aggregates. Archive MD5 and regression tests not executed."
+}

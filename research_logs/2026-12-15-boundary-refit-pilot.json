@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-15",
+  "source": "data/results.json on upgrade/scientific-sensitivity",
+  "method": "Deterministic pilot: first alphabetic outer-holdout NFW upper-scale warning with at least 8 training rows. Reproduce baseline weighted chi-square training fit using golden profile search and small-x stable halo kernels; test wider bounds (amp 5000 km/s, scale 10000 kpc); 64 paired independent Gaussian training-velocity perturbations, refit both halo models with original bounds, hold test observations fixed. Delta = isothermal MSE minus NFW MSE.",
+  "galaxy": "D631-7",
+  "n_train": 11,
+  "n_test": 5,
+  "fits": {
+    "isothermal": {
+      "original": {
+        "amp": 163.48075835021427,
+        "scale": 8.344124011789114,
+        "chi2": 7.1756343689353645,
+        "warning": false,
+        "rmse": 8.228372507094956
+      },
+      "expanded": {
+        "amp": 163.48076473850602,
+        "scale": 8.344124388808048,
+        "chi2": 7.175634368935307,
+        "warning": false,
+        "rmse": 8.228372794647143
+      },
+      "saved_rmse": 8.228372507094956,
+      "baseline_rmse_difference": 0
+    },
+    "nfw": {
+      "original": {
+        "amp": 886.5506816601156,
+        "scale": 1000.0000000000007,
+        "chi2": 75.54544162578668,
+        "warning": true,
+        "rmse": 4.901864487277672
+      },
+      "expanded": {
+        "amp": 2797.967574248161,
+        "scale": 10000.00000000001,
+        "chi2": 75.05241460226372,
+        "warning": true,
+        "rmse": 4.834921327025287
+      },
+      "saved_rmse": 4.901864487277671,
+      "baseline_rmse_difference": 8.881784197001252e-16
+    }
+  },
+  "training_perturbation": {
+    "seed": 951215,
+    "replicates": 64,
+    "delta_mse_kms2_quantiles": {
+      "p025": -27.226533009455316,
+      "p50": 47.10915159119983,
+      "p975": 194.87082163065517
+    },
+    "boundary_warnings": {
+      "nfw": 64,
+      "isothermal": 10
+    }
+  },
+  "grid_warning_audit": {
+    "total": 1407,
+    "interleaved_isothermal": 143,
+    "interleaved_nfw": 405,
+    "outer_isothermal": 233,
+    "outer_nfw": 626,
+    "source": "All nine saved December 12 scenario aggregates"
+  },
+  "limitations": "Pilot only; not a confidence interval or discovery. Fixed stellar M/L, no distance, inclination, test noise or covariance, no full sample or regression tests. Expanded bounds are numerical sensitivity, not physical priors."
+}

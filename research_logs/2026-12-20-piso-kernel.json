@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-20",
+  "author": "OpenAI ChatGPT",
+  "source": "https://doi.org/10.3847/1538-4365/ab700e",
+  "equation": "Vh^2 = C*r^2*K(r/rs), C=A^2/(3*rs^2), K=3*(1-atan(x)/x)/x^2 = integral_0^1 3*t^2/(1+x^2*t^2) dt",
+  "units": "C: (km/s)^2/kpc^2; x,K dimensionless",
+  "method": "1000 log spaced x=10^(-12+13*j/999), j=0..999; 12 terms sum 3*(-1)^n*x^(2*n)/(2*n+3) for x<0.1, direct otherwise; reference composite Simpson 4096 panels on positive integral",
+  "max_relative_difference": 4.0523140398818214e-14,
+  "raw_max_relative_difference": 1.1831169205222318,
+  "positive": 1000,
+  "limitations": "Synthetic kernel test only; quadrature not exact; no galaxy refits or repository regression tests; threshold numerical choice."
+}

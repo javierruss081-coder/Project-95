@@ -1,0 +1,447 @@
+{
+  "date": "2026-12-21",
+  "attribution": "OpenAI ChatGPT mathematical analysis",
+  "source_blob": "data/results.json on upgrade/scientific-sensitivity",
+  "reference": "https://academic.oup.com/mnras/article-pdf/525/4/5066/51542168/stad2406.pdf",
+  "equations": "x=r/s; K=(log1p(x)-x/(1+x))/x=x/2-2*x^2/3+3*x^3/4+O(x^4); V=A sqrt(K); at fixed A^2/s, V_limit=A sqrt(x/2); relative deficit=1-sqrt(2*K/x).",
+  "units": "r,s kpc; A,V km/s; deficit dimensionless",
+  "selection": "baseline NFW warning and scale >=999 kpc; all observed radii, both splits; no fitting",
+  "count": 86,
+  "median": 0.004581613246643856,
+  "maximum": 0.04097243824689101,
+  "below_one_percent": 67,
+  "finite": true,
+  "rows": [
+    {
+      "galaxy": "CamB",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.0011916448468306529
+    },
+    {
+      "galaxy": "CamB",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.0011916448468306529
+    },
+    {
+      "galaxy": "D564-8",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.0020417053458220424
+    },
+    {
+      "galaxy": "D564-8",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.0020417053458220424
+    },
+    {
+      "galaxy": "D631-7",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.0047662148053586595
+    },
+    {
+      "galaxy": "D631-7",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.0047662148053586595
+    },
+    {
+      "galaxy": "DDO064",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.0019819916174292906
+    },
+    {
+      "galaxy": "DDO064",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.0019819916174292906
+    },
+    {
+      "galaxy": "DDO161",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.008820047998389868
+    },
+    {
+      "galaxy": "DDO168",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.0027377391831165943
+    },
+    {
+      "galaxy": "DDO168",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.0027377391831165943
+    },
+    {
+      "galaxy": "F565-V2",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.005826098604135077
+    },
+    {
+      "galaxy": "F565-V2",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.005826098604135077
+    },
+    {
+      "galaxy": "F568-3",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.01181861070117407
+    },
+    {
+      "galaxy": "F571-8",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.010240710938441255
+    },
+    {
+      "galaxy": "F583-1",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.010702361431647156
+    },
+    {
+      "galaxy": "IC2574",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.006765242022331197
+    },
+    {
+      "galaxy": "IC2574",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.006765242022331197
+    },
+    {
+      "galaxy": "KK98-251",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.002081509784881086
+    },
+    {
+      "galaxy": "KK98-251",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.002081509784881086
+    },
+    {
+      "galaxy": "NGC0055",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.008904902140967952
+    },
+    {
+      "galaxy": "NGC0100",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.006364886075278409
+    },
+    {
+      "galaxy": "NGC2366",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.004020717302929744
+    },
+    {
+      "galaxy": "NGC2976",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.0015106189788128832
+    },
+    {
+      "galaxy": "NGC3109",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.004278162699121624
+    },
+    {
+      "galaxy": "NGC3109",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.004278162699121624
+    },
+    {
+      "galaxy": "NGC4010",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.006922654172810128
+    },
+    {
+      "galaxy": "NGC4010",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.006922654172810128
+    },
+    {
+      "galaxy": "NGC4068",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.001550473737765956
+    },
+    {
+      "galaxy": "NGC4068",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.001550473737765956
+    },
+    {
+      "galaxy": "NGC4085",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.0041131517809628315
+    },
+    {
+      "galaxy": "NGC4085",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.0041131517809628315
+    },
+    {
+      "galaxy": "NGC4088",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.014080847297359034
+    },
+    {
+      "galaxy": "NGC4088",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.014080847297359034
+    },
+    {
+      "galaxy": "NGC4157",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.019288607986202688
+    },
+    {
+      "galaxy": "NGC4217",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.011001186263252638
+    },
+    {
+      "galaxy": "NGC4217",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.011001186263252638
+    },
+    {
+      "galaxy": "NGC4389",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.0035317964508930766
+    },
+    {
+      "galaxy": "NGC4389",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.0035317964508930766
+    },
+    {
+      "galaxy": "NGC5005",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.007577901232659556
+    },
+    {
+      "galaxy": "NGC5055",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.034890079551702646
+    },
+    {
+      "galaxy": "NGC5585",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.0072438535094002665
+    },
+    {
+      "galaxy": "NGC5585",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.0072438535094002665
+    },
+    {
+      "galaxy": "NGC6195",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.02360722203332244
+    },
+    {
+      "galaxy": "NGC6195",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.02360722203332244
+    },
+    {
+      "galaxy": "NGC7331",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.023531624259689243
+    },
+    {
+      "galaxy": "UGC01281",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.0033135803863221236
+    },
+    {
+      "galaxy": "UGC01281",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.0033135803863221236
+    },
+    {
+      "galaxy": "UGC02455",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.0026781243083182638
+    },
+    {
+      "galaxy": "UGC02455",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.0026781243083182638
+    },
+    {
+      "galaxy": "UGC02916",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.024595016107897605
+    },
+    {
+      "galaxy": "UGC03580",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.01766221104366472
+    },
+    {
+      "galaxy": "UGC04278",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.00443651212170082
+    },
+    {
+      "galaxy": "UGC04278",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.00443651212170082
+    },
+    {
+      "galaxy": "UGC05005",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.018651566930396046
+    },
+    {
+      "galaxy": "UGC05414",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.002731115725989608
+    },
+    {
+      "galaxy": "UGC05414",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.002731115725989608
+    },
+    {
+      "galaxy": "UGC05750",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.014963009728696242
+    },
+    {
+      "galaxy": "UGC05829",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.004581613246643856
+    },
+    {
+      "galaxy": "UGC06399",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.005201025642423085
+    },
+    {
+      "galaxy": "UGC06614",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.04097243824689101
+    },
+    {
+      "galaxy": "UGC06818",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.004627771257484814
+    },
+    {
+      "galaxy": "UGC06818",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.004627771257484814
+    },
+    {
+      "galaxy": "UGC06923",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.0034260088912606568
+    },
+    {
+      "galaxy": "UGC06923",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.0034260088912606568
+    },
+    {
+      "galaxy": "UGC06973",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.005201025642423085
+    },
+    {
+      "galaxy": "UGC06973",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.005201025642423085
+    },
+    {
+      "galaxy": "UGC07089",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.006062724831058408
+    },
+    {
+      "galaxy": "UGC07089",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.006062724831058408
+    },
+    {
+      "galaxy": "UGC07323",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.003862210795578136
+    },
+    {
+      "galaxy": "UGC07323",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.003862210795578136
+    },
+    {
+      "galaxy": "UGC07559",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.001683295655214856
+    },
+    {
+      "galaxy": "UGC07559",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.001683295655214856
+    },
+    {
+      "galaxy": "UGC07577",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.0011251614405037857
+    },
+    {
+      "galaxy": "UGC07608",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.0031746565280681427
+    },
+    {
+      "galaxy": "UGC07608",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.0031746565280681427
+    },
+    {
+      "galaxy": "UGC08837",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.0027907230798885907
+    },
+    {
+      "galaxy": "UGC08837",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.0027907230798885907
+    },
+    {
+      "galaxy": "UGC09037",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.01823696361185967
+    },
+    {
+      "galaxy": "UGC09037",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.01823696361185967
+    },
+    {
+      "galaxy": "UGC11557",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.00698166846278736
+    },
+    {
+      "galaxy": "UGC11557",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.00698166846278736
+    },
+    {
+      "galaxy": "UGCA281",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.0007193849640468875
+    },
+    {
+      "galaxy": "UGCA442",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.004198965560534118
+    },
+    {
+      "galaxy": "UGCA444",
+      "split": "interleaved",
+      "max_relative_velocity_deficit": 0.0017430518301154718
+    },
+    {
+      "galaxy": "UGCA444",
+      "split": "outer",
+      "max_relative_velocity_deficit": 0.0017430518301154718
+    }
+  ],
+  "limitations": "Diagnostic of asymptotic degeneracy only, not a refit or uncertainty interval. No independent archive verification or regression suite execution."
+}
